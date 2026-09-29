@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Defs for gradients -->
+  <defs>
+    <linearGradient id="scanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00aa55;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#00aa55;stop-opacity:0" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Abstract Shapes (Blobs from reference) -->
+  <circle cx="100" cy="100" r="150" fill="#f0fdf4" opacity="0.8" />
+  <circle cx="700" cy="500" r="200" fill="#e8f5e9" opacity="0.8" />
+  
+  <!-- Main Monitor/Screen Device -->
+  <rect x="250" y="150" width="400" height="300" rx="20" fill="white" stroke="#333" stroke-width="4" />
+  <path d="M250 400 L650 400 L650 170 C650 158 642 150 630 150 L270 150 C258 150 250 158 250 170 Z" fill="#f9f9f9" />
+  
+  <!-- Screen Content (Dark Mode UI inside screen) -->
+  <rect x="270" y="170" width="360" height="210" rx="5" fill="#1a1a1a" />
+  
+  <!-- Lungs Illustration (Stylized) -->
+  <g transform="translate(380, 200) scale(0.6)">
+    <!-- Right Lung -->
+    <path d="M30 0 C60 0 90 20 100 60 C110 100 100 180 30 200 C-10 180 -20 100 0 60 Z" fill="#333" stroke="#555" stroke-width="2" />
+    <!-- Left Lung -->
+    <path d="M170 0 C140 0 110 20 100 60 C90 100 100 180 170 200 C210 180 220 100 200 60 Z" fill="#333" stroke="#555" stroke-width="2" />
+    
+    <!-- Ribs/Structure Hints -->
+    <path d="M30 40 Q60 50 90 40" fill="none" stroke="#444" stroke-width="2" />
+    <path d="M25 80 Q60 90 95 80" fill="none" stroke="#444" stroke-width="2" />
+    <path d="M25 120 Q60 130 95 120" fill="none" stroke="#444" stroke-width="2" />
+    
+    <path d="M170 40 Q140 50 110 40" fill="none" stroke="#444" stroke-width="2" />
+    <path d="M175 80 Q140 90 105 80" fill="none" stroke="#444" stroke-width="2" />
+    <path d="M175 120 Q140 130 105 120" fill="none" stroke="#444" stroke-width="2" />
+  </g>
+
+  <!-- AI Scan Overlay (Green Box) -->
+  <rect x="440" y="240" width="60" height="60" rx="5" fill="none" stroke="#00aa55" stroke-width="3" stroke-dasharray="10 5">
+    <animate attributeName="stroke-dashoffset" from="0" to="30" dur="1s" repeatCount="indefinite" />
+  </rect>
+  <line x1="420" y1="270" x2="480" y2="270" stroke="#00aa55" stroke-width="2">
+     <animate attributeName="y1" from="240" to="300" dur="2s" repeatCount="indefinite" />
+     <animate attributeName="y2" from="240" to="300" dur="2s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Connection Nodes / Tech decorations -->
+  <circle cx="450" cy="130" r="10" fill="#00aa55" filter="url(#glow)" />
+  <line x1="450" y1="140" x2="450" y2="150" stroke="#00aa55" stroke-width="2" />
+  
+  <!-- Stand -->
+  <rect x="430" y="450" width="40" height="80" fill="#333" />
+  <rect x="380" y="530" width="140" height="20" rx="5" fill="#333" />
+
+  <!-- Doctor/Analyst Figure (Minimalist) -->
+  <g transform="translate(150, 250)">
+    <path d="M50 0 C70 0 70 30 50 30 C30 30 30 0 50 0" fill="#333" /> <!-- Head -->
+    <path d="M50 35 L20 80 L20 250 L40 250 L40 150 L60 150 L60 250 L80 250 L80 80 L50 35" fill="#00aa55" /> <!-- Body Coat -->
+    <rect x="10" y="80" width="30" height="10" rx="2" fill="#fff" transform="rotate(-20 10 80)" /> <!-- Arm holding tablet? -->
+  </g>
+
+  <!-- Floating UI Elements -->
+  <rect x="650" y="250" width="100" height="60" rx="5" fill="white" stroke="#eee" stroke-width="2" />
+  <rect x="660" y="265" width="60" height="8" rx="2" fill="#eee" />
+  <rect x="660" y="280" width="40" height="8" rx="2" fill="#00aa55" />
+  
+</svg>

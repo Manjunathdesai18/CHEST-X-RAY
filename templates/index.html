@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-container fade-in">
+    <div class="hero-text">
+        <h1>Healing<br>Presence</h1>
+        <p>Advanced AI-First Chest X-Ray Diagnostics</p>
+        <p class="hero-subtext">
+            Empowering medical professionals with state-of-the-art deep learning models for accurate, instant pathology
+            detection and anatomical segmentation.
+            Experience the future of radiology today.
+        </p>
+        <div class="hero-buttons">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('detect') }}" class="btn">Start Analysis</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='hero_illustration.svg') }}" alt="Medical AI Illustration">
+    </div>
+</div>
+
+<!-- Features / Advantages Section -->
+<section id="features" class="section-container">
+    <div class="section-header">
+        <h2>Why Choose Chest X-Ray Diagnosticsi?</h2>
+        <p>Precision, Speed, and Reliability in every scan.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="icon"></div>
+            <h3>Instant Analysis</h3>
+            <p>Get comprehensive reports in seconds, not hours. Our optimized pipeline processes high-res X-rays in
+                real-time.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon"></div>
+            <h3>High Accuracy</h3>
+            <p>Powered by DenseNet121, trained on over 100,000 images from NIH and Stanford datasets for hospital-grade
+                precision.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon"></div>
+            <h3>Explainable AI</h3>
+            <p>Visual Heatmaps (Grad-CAM) showing exactly <i>where</i> the model is looking, building trust with
+                clinicians.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon"></div>
+            <h3>Anatomical Segmentation</h3>
+            <p>Automatic masking of lungs and heart using PSPNet to isolate regions of interest for focused diagnosis.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Implementation / Tech Stack -->
+<section class="section-container alt-bg">
+    <div class="split-layout">
+        <div class="text-content">
+            <h2>Under the Hood</h2>
+            <p>Built with a robust, modern technology stack designed for scalability and performance.</p>
+            <ul class="tech-list">
+                <li><strong>Core Engine:</strong> PyTorch & TorchXRayVision</li>
+                <li><strong>Backend:</strong> Flask (Python)</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3, Modern JavaScript</li>
+                <li><strong>Database:</strong> SQLite / SQLAlchemy</li>
+                <li><strong>Models:</strong> DenseNet (Classification), PSPNet (Segmentation)</li>
+            </ul>
+        </div>
+        <div class="visual-content">
+            <!-- Simple CSS representation of stack or placeholder for stack image -->
+            <div class="tech-stack-visual">
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">Grad-CAM</span>
+                <span class="tech-tag">CUDA Ready</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Future Scope -->
+<section class="section-container">
+    <div class="section-header">
+        <h2>Future Horizons</h2>
+        <p>We are constantly evolving to meet the needs of modern healthcare.</p>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h4>DICOM Support</h4>
+            <p>Native integration with hospital PACS systems for seamless workflow.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>Cloud Scaling</h4>
+            <p>Deployment on AWS/GCP for handling massive patient loads.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>Federated Learning</h4>
+            <p>Privacy-preserving model updates across multiple hospitals.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <h2>Ready to transform diagnostics?</h2>
+    <br>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('detect') }}" class="btn btn-large">Launch Application</a>
+    {% else %}
+    <a href="{{ url_for('register') }}" class="btn btn-large">Create Free Account</a>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+graph TB
+    subgraph External["EXTERNAL PERSPECTIVE"]
+        direction LR
+        User[Users<br/>👤 Radiologists<br/>👤 General Practitioners<br/>👤 Medical Students<br/>👤 Healthcare Administrators]
+        Browser[Web Browsers<br/>🌐 Chrome/Firefox/Safari/Edge<br/>📱 Mobile Responsive<br/>JavaScript Enabled]
+    end
+    
+    subgraph System["SYSTEM BOUNDARY"]
+        direction TB
+        
+        subgraph UI["USER INTERFACE LAYER"]
+            direction LR
+            LoginPage[Login/Register Page<br/>🔐 Authentication Forms<br/>• Username/Password Input<br/>• Session Management<br/>• Flash Messages]
+            UploadPage[Image Upload Page<br/>📤 File Selection<br/>• Drag & Drop Interface<br/>• File Validation<br/>• Upload Progress]
+            ResultPage[Results Display Page<br/>📊 Predictions Table<br/>• Pathology List<br/>• Confidence Scores<br/>• Image Visualizations<br/>• Download Options]
+            ReportPage[PDF Report Page<br/>📄 Download Interface<br/>• Report Generation<br/>• Patient Metadata<br/>• Findings Table]
+            EvalPage[Evaluation Page<br/>📈 Model Metrics<br/>• Performance Dashboard<br/>• Accuracy Metrics<br/>• Model Statistics]
+            HomePage[Home/About Page<br/>🏠 Landing Page<br/>• Project Description<br/>• Feature Highlights<br/>• Navigation]
+        end
+        
+        subgraph Processing["PROCESSING PIPELINE"]
+            direction LR
+            Preprocess[CLAHE Preprocessing<br/>🖼️ Contrast Enhancement<br/>• apply_clahe() Function<br/>• clipLimit=2.0<br/>• tileGridSize=8x8<br/>• Image Normalization]
+            Classify[ResNet50 Classification<br/>🧠 Deep Learning Inference<br/>• 18 Pathology Detection<br/>• Multi-label Output<br/>• Confidence Scores<br/>• Top Prediction Selection]
+            Segment[PSPNet Segmentation<br/>🎯 Anatomical Structure ID<br/>• Lungs Segmentation<br/>• Heart Segmentation<br/>• Binary Mask Generation<br/>• Color Overlays]
+            Heatmap[Grad-CAM Visualization<br/>🔥 Attention Heatmaps<br/>• get_cam() Method<br/>• Top Class Heatmap<br/>• Alpha Blending<br/>• Explainable AI]
+        end
+        
+        subgraph Data["DATA MANAGEMENT"]
+            direction LR
+            UserDB[(User Database<br/>👥 SQLite DB<br/>• User Credentials<br/>• Password Hashes<br/>• Session Data)]
+            ImageStore[Image Storage<br/>💾 static/uploads/<br/>• Original Images<br/>• JPEG/PNG Files<br/>• Secure Filenames]
+            ResultStore[Result Storage<br/>📁 static/results/<br/>• CLAHE Images<br/>• Segmentation Masks<br/>• Heatmap Images<br/>• Original Copies]
+        end
+    end
+    
+    User -->|1. Access System| Browser
+    Browser -->|2. HTTP GET| HomePage
+    Browser -->|3. HTTP GET/POST| LoginPage
+    Browser -->|4. HTTP GET/POST| UploadPage
+    Browser -->|5. HTTP GET| ResultPage
+    Browser -->|6. HTTP GET| ReportPage
+    Browser -->|7. HTTP GET| EvalPage
+    
+    LoginPage -->|Validate Credentials| UserDB
+    UploadPage -->|8. Save Upload| ImageStore
+    UploadPage -->|9. Trigger Processing| Preprocess
+    
+    Preprocess -->|10. Enhanced Image| Classify
+    Preprocess -->|11. Enhanced Image| Segment
+    Preprocess -->|12. Save CLAHE| ResultStore
+    Classify -->|13. Predictions| Heatmap
+    Classify -->|14. Predictions| ResultPage
+    Segment -->|15. Segmentation Masks| ResultPage
+    Segment -->|16. Save Masks| ResultStore
+    Heatmap -->|17. Heatmap Images| ResultPage
+    Heatmap -->|18. Save Heatmaps| ResultStore
+    
+    ResultPage -->|19. Display Results| Browser
+    ReportPage -->|20. Read Results| ResultStore
+    ReportPage -->|21. Read Images| ImageStore
+    ReportPage -->|22. Generate PDF| Browser
+    
+    style External fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style System fill:#fce4ec,stroke:#c2185b,stroke-width:3px
+    style UI fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    style Processing fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style Data fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

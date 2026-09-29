@@ -1,0 +1,122 @@
+graph TB
+    subgraph Actors["ACTORS"]
+        Radiologist[👨‍⚕️ Radiologist]
+        GP[👩‍⚕️ General Practitioner]
+        MedStudent[👨‍🎓 Medical Student]
+        Admin[👤 Healthcare Administrator]
+    end
+    
+    subgraph System["CHEST X-RAY DIAGNOSTICS SYSTEM"]
+        subgraph Auth["Authentication Use Cases"]
+            UC1[UC1: Register Account]
+            UC2[UC2: Login to System]
+            UC3[UC3: Logout from System]
+        end
+        
+        subgraph View["Viewing Use Cases"]
+            UC4[UC4: View Home Page]
+            UC5[UC5: View About Page]
+            UC6[UC6: View Evaluation Metrics]
+        end
+        
+        subgraph Analysis["Image Analysis Use Cases"]
+            UC7[UC7: Upload Chest X-Ray Image]
+            UC8[UC8: Analyze Image with AI]
+            UC9[UC9: View Analysis Results]
+            UC10[UC10: View Original Image]
+            UC11[UC11: View CLAHE Enhanced Image]
+            UC12[UC12: View Segmentation Results]
+            UC13[UC13: View Heatmap Visualization]
+        end
+        
+        subgraph Report["Reporting Use Cases"]
+            UC14[UC14: Generate PDF Report]
+            UC15[UC15: Download PDF Report]
+        end
+    end
+    
+    %% Actor to Use Case Relationships
+    Radiologist --> UC1
+    Radiologist --> UC2
+    Radiologist --> UC3
+    Radiologist --> UC4
+    Radiologist --> UC5
+    Radiologist --> UC6
+    Radiologist --> UC7
+    Radiologist --> UC8
+    Radiologist --> UC9
+    Radiologist --> UC10
+    Radiologist --> UC11
+    Radiologist --> UC12
+    Radiologist --> UC13
+    Radiologist --> UC14
+    Radiologist --> UC15
+    
+    GP --> UC1
+    GP --> UC2
+    GP --> UC3
+    GP --> UC4
+    GP --> UC7
+    GP --> UC8
+    GP --> UC9
+    GP --> UC10
+    GP --> UC11
+    GP --> UC12
+    GP --> UC13
+    GP --> UC14
+    GP --> UC15
+    
+    MedStudent --> UC1
+    MedStudent --> UC2
+    MedStudent --> UC3
+    MedStudent --> UC4
+    MedStudent --> UC5
+    MedStudent --> UC7
+    MedStudent --> UC8
+    MedStudent --> UC9
+    MedStudent --> UC10
+    MedStudent --> UC11
+    MedStudent --> UC12
+    MedStudent --> UC13
+    
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    
+    %% Use Case Dependencies
+    UC2 -.->|extends| UC1
+    UC8 -.->|includes| UC7
+    UC9 -.->|includes| UC8
+    UC10 -.->|includes| UC9
+    UC11 -.->|includes| UC9
+    UC12 -.->|includes| UC9
+    UC13 -.->|includes| UC9
+    UC14 -.->|includes| UC9
+    UC15 -.->|includes| UC14
+    
+    style Actors fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style System fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style Auth fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    style View fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style Analysis fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Report fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

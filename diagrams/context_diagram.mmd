@@ -1,0 +1,111 @@
+graph TB
+    subgraph UserRoles["USER ROLES"]
+        direction TB
+        Radiologist[👨‍⚕️ Radiologist<br/>Specialized Medical Imaging<br/>Expert Analysis<br/>Report Review]
+        MedTech[👩‍⚕️ Medical Technician<br/>Image Acquisition<br/>Data Entry<br/>Initial Processing]
+        Physician[👨‍⚕️ Physician/General Practitioner<br/>Primary Care<br/>Quick Analysis<br/>Patient Diagnosis]
+        SysAdmin[⚙️ System Administrator<br/>User Management<br/>System Configuration<br/>Monitoring & Maintenance]
+    end
+    
+    subgraph UserActions["USER ACTIONS"]
+        direction TB
+        UploadRad[📤 Radiologist Uploads Image]
+        UploadTech[📤 Medical Technician Uploads Image]
+        QuickAnalysis[⚡ Physician Initiates Quick Analysis]
+        ConfigUpdate[⚙️ User or System Config Updated]
+        ResultsDelivered[✅ Diagnostic Results Delivered]
+        PDFReport[📄 PDF Report Generated or Downloaded]
+        AdminManage[🔧 System Administrator Manages Users or Config]
+    end
+    
+    subgraph CoreSystem["CHEST X-RAY DIAGNOSTICS SYSTEM<br/>(Central Processing Unit)"]
+        direction TB
+        
+        subgraph DiagnosticWorkflow["DIAGNOSTIC WORKFLOW"]
+            direction LR
+            ImageProc[🖼️ Image Processing<br/>CLAHE Enhancement<br/>Image Normalization<br/>Preprocessing Pipeline]
+            DiseaseClass[🧠 Disease Classification<br/>ResNet50 Model<br/>18 Pathology Detection<br/>Multi-label Classification]
+            AnatSeg[🎯 Anatomical Segmentation<br/>PSPNet Model<br/>Lungs & Heart Segmentation<br/>Binary Mask Generation]
+            ExplainAI[👁️ Explainable AI Visualization<br/>Grad-CAM Heatmaps<br/>Attention Visualization<br/>Alpha Blending]
+            ReportGen[📄 Report Generation<br/>PDF Report Creation<br/>Findings Table<br/>Patient Metadata]
+        end
+        
+        subgraph ManagementFunc["MANAGEMENT FUNCTIONS"]
+            direction LR
+            UserMgmt[👥 User Management<br/>User Registration<br/>Authentication<br/>Role Assignment]
+            SysConfig[⚙️ System Configuration<br/>Model Parameters<br/>Processing Settings<br/>System Preferences]
+            Monitor[📊 Monitoring and Maintenance<br/>System Performance<br/>Log Management<br/>Health Checks]
+        end
+    end
+    
+    subgraph ExternalEntities["EXTERNAL ENTITIES"]
+        direction TB
+        
+        subgraph MedicalDB["MEDICAL IMAGE DATABASE"]
+            MedImageDB[(🗄️ Medical Image Database<br/>Image Storage<br/>Historical Data<br/>Model Training Data)]
+        end
+        
+        subgraph HospitalSystems["HOSPITAL INFORMATION SYSTEMS"]
+            PACS[🖼️ PACS<br/>Picture Archiving<br/>Communication System<br/>Image Management]
+            EMR[📋 EMR<br/>Electronic Medical Records<br/>Patient History<br/>Clinical Data]
+            HIS[🏥 HIS<br/>Hospital Information System<br/>Administrative Data<br/>Resource Management]
+        end
+    end
+    
+    %% User Actions to User Roles
+    UploadRad --> Radiologist
+    UploadTech --> MedTech
+    QuickAnalysis --> Physician
+    ConfigUpdate --> SysAdmin
+    AdminManage --> SysAdmin
+    
+    %% User Roles to System Components
+    Radiologist --> ImageProc
+    Radiologist --> ReportGen
+    MedTech --> ImageProc
+    Physician --> ImageProc
+    Physician --> ReportGen
+    Radiologist --> UserMgmt
+    MedTech --> UserMgmt
+    Physician --> UserMgmt
+    SysAdmin --> UserMgmt
+    SysAdmin --> SysConfig
+    SysAdmin --> Monitor
+    Radiologist --> Monitor
+    MedTech --> Monitor
+    Physician --> Monitor
+    
+    %% Diagnostic Workflow Sequence
+    ImageProc --> DiseaseClass
+    DiseaseClass --> AnatSeg
+    AnatSeg --> ExplainAI
+    ExplainAI --> ReportGen
+    
+    %% System to External Entities
+    ReportGen -->|Data Sent to Medical Image Database| MedImageDB
+    MedImageDB -->|Model Update| CoreSystem
+    ReportGen -->|Data Sent to Hospital Information Systems| PACS
+    ReportGen -->|Data Sent to Hospital Information Systems| EMR
+    ReportGen -->|Data Sent to Hospital Information Systems| HIS
+    
+    %% Results Delivery
+    ReportGen --> ResultsDelivered
+    ResultsDelivered --> Radiologist
+    ResultsDelivered --> Physician
+    ReportGen --> PDFReport
+    PDFReport --> Radiologist
+    PDFReport --> Physician
+    
+    style CoreSystem fill:#2e7d32,stroke:#1b5e20,stroke-width:4px,color:#fff
+    style DiagnosticWorkflow fill:#4caf50,stroke:#2e7d32,stroke-width:2px
+    style ManagementFunc fill:#795548,stroke:#5d4037,stroke-width:2px
+    style UserRoles fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style UserActions fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style ExternalEntities fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style MedicalDB fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style HospitalSystems fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style ImageProc fill:#81c784,stroke:#4caf50,stroke-width:2px
+    style DiseaseClass fill:#ef5350,stroke:#c62828,stroke-width:2px,color:#fff
+    style AnatSeg fill:#9ccc65,stroke:#689f38,stroke-width:2px
+    style ExplainAI fill:#ef5350,stroke:#c62828,stroke-width:2px,color:#fff
+    style ReportGen fill:#42a5f5,stroke:#1976d2,stroke-width:2px,color:#fff

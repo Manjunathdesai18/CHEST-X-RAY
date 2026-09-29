@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-wrapper fade-in">
+    <div class="auth-container icon-right-layout">
+        <!-- Left Side: Form (Swapped for variety or consistency? Let's keep consistency with visual left for now or mirror it. The ref shows visual left. Let's stick to visual left for both for consistency.) -->
+
+        <!-- Left Side: Visual/Welcome -->
+        <div class="auth-left">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <h2>Hello, Friend!</h2>
+                <p>Enter your personal details and start your journey with us</p>
+                <div class="decorative-circle c1"></div>
+                <div class="decorative-circle c2"></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="auth-right">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Register to get started with diagnostics</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="input-group">
+                    <span class="input-icon"></span>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon"></span>
+                    <input type="password" name="password" id="reg-password" placeholder="Password" required>
+                    <span class="password-toggle" onclick="togglePassword('reg-password', this)">👁️</span>
+                </div>
+
+                <button type="submit" class="btn btn-block">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="{{ url_for('login') }}">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, toggleEl) {
+        var input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            toggleEl.textContent = "🙈"; // Change to 'hide' icon
+        } else {
+            input.type = "password";
+            toggleEl.textContent = "👁️"; // Change back to 'show' icon
+        }
+    }
+</script>
+{% endblock %}

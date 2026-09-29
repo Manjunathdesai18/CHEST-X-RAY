@@ -1,0 +1,105 @@
+flowchart TD
+    Start([Start]) --> HomePage[Access Home Page]
+    HomePage --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| ShowLogin[Show Login Page]
+    CheckAuth -->|Yes| ShowDetect[Show Detection Page]
+    
+    ShowLogin --> LoginChoice{Action?}
+    LoginChoice -->|Login| EnterCredentials[Enter Username/Password]
+    LoginChoice -->|Register| RegisterPage[Go to Register Page]
+    
+    EnterCredentials --> ValidateLogin{Valid<br/>Credentials?}
+    ValidateLogin -->|No| ShowError[Display Error Message]
+    ValidateLogin -->|Yes| SetSession[Create User Session]
+    ShowError --> EnterCredentials
+    
+    RegisterPage --> EnterRegInfo[Enter Registration Info]
+    EnterRegInfo --> CheckUsername{Username<br/>Exists?}
+    CheckUsername -->|Yes| ShowRegError[Display Error]
+    CheckUsername -->|No| HashPassword[Hash Password]
+    ShowRegError --> EnterRegInfo
+    HashPassword --> SaveUser[Save User to Database]
+    SaveUser --> SetSession
+    
+    SetSession --> ShowDetect
+    
+    ShowDetect --> UploadImage[Upload X-Ray Image]
+    UploadImage --> ValidateFile{File Valid?}
+    ValidateFile -->|No| ShowFileError[Display File Error]
+    ValidateFile -->|Yes| SaveUpload[Save File to Uploads Folder]
+    ShowFileError --> UploadImage
+    
+    SaveUpload --> InitAnalyzer{Analyzer<br/>Initialized?}
+    InitAnalyzer -->|No| LoadModels[Load ResNet50 & PSPNet Models]
+    InitAnalyzer -->|Yes| PreprocessImage
+    LoadModels --> PreprocessImage[Apply CLAHE Preprocessing]
+    
+    PreprocessImage --> SaveCLAHE[Save CLAHE Image]
+    SaveCLAHE --> LoadImage[Load & Normalize Image]
+    
+    LoadImage --> TransformImage[Apply Transforms<br/>XRayCenterCrop & Resize]
+    TransformImage --> ClassifyImage[Run ResNet50 Classification]
+    
+    ClassifyImage --> GetPredictions[Get 18 Pathology Predictions]
+    GetPredictions --> GenerateHeatmap[Generate Grad-CAM Heatmap]
+    GenerateHeatmap --> SaveHeatmap[Save Heatmap Image]
+    
+    SaveHeatmap --> SegmentImage[Run PSPNet Segmentation]
+    SegmentImage --> GenerateMasks[Generate Lungs/Heart Masks]
+    GenerateMasks --> SaveSegmentation[Save Segmentation Image]
+    
+    SaveSegmentation --> CompileResults[Compile All Results]
+    CompileResults --> DisplayResults[Display Results Page]
+    
+    DisplayResults --> UserAction{User Action?}
+    UserAction -->|View About| AboutPage[Show About Page]
+    UserAction -->|View Evaluation| EvalPage[Show Evaluation Page]
+    UserAction -->|Download PDF| GeneratePDF[Generate PDF Report]
+    UserAction -->|Upload Another| UploadImage
+    UserAction -->|Logout| Logout[End Session]
+    
+    AboutPage --> HomePage
+    EvalPage --> DisplayResults
+    
+    GeneratePDF --> LoadReportData[Load Image Data & Results]
+    LoadReportData --> CreatePDF[Create PDF with FPDF]
+    CreatePDF --> AddHeader[Add Header & Patient Info]
+    AddHeader --> AddImages[Add Image Grid<br/>Original/CLAHE/Seg/Heatmap]
+    AddImages --> AddFindings[Add Findings Table]
+    AddFindings --> AddDisclaimer[Add Medical Disclaimer]
+    AddDisclaimer --> DownloadPDF[Download PDF File]
+    DownloadPDF --> DisplayResults
+    
+    Logout --> HomePage
+    HomePage --> End([End])
+    
+    style Start fill:#4caf50,stroke:#2e7d32,stroke-width:3px,color:#fff
+    style End fill:#f44336,stroke:#c62828,stroke-width:3px,color:#fff
+    style CheckAuth fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style ValidateLogin fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style CheckUsername fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style ValidateFile fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style InitAnalyzer fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style UserAction fill:#ff9800,stroke:#e65100,stroke-width:2px
+    style PreprocessImage fill:#2196f3,stroke:#1565c0,stroke-width:2px,color:#fff
+    style ClassifyImage fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
+    style SegmentImage fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
+    style GeneratePDF fill:#ff5722,stroke:#bf360c,stroke-width:2px,color:#fff
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

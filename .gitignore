@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.pyc
+
+dataset/
+uploads/
+results/
+instance/
+
+# Large ML model
+models/pspnet_chestxray_best_model_4.pth
+
+# Git/system files
+.git/
+.vscode/
+.env
+
+torchxrayvision/data/

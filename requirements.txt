@@ -1,0 +1,14 @@
+flask
+flask-sqlalchemy
+flask-login
+torch
+torchvision
+scikit-image
+tqdm
+numpy
+pandas
+requests
+pillow
+imageio
+fpdf 
+opencv-python

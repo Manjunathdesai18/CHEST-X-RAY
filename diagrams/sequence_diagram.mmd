@@ -1,0 +1,107 @@
+sequenceDiagram
+    actor User as 👤 User
+    participant Browser as 🌐 Web Browser
+    participant Flask as ⚡ Flask App
+    participant Auth as 🔐 Auth System
+    participant DB as 🗄️ Database
+    participant Validator as ✅ File Validator
+    participant FS as 💾 File System
+    participant Preprocess as 🖼️ CLAHE Preprocessor
+    participant Analyzer as 🎯 XRayAnalyzer
+    participant ResNet as 🧠 ResNet50 Model
+    participant PSPNet as 🎯 PSPNet Model
+    participant PDFGen as 📄 PDF Generator
+    
+    Note over User,PDFGen: Image Analysis Workflow Sequence
+    
+    User->>Browser: 1. Access /detect page
+    Browser->>Flask: 2. GET /detect
+    Flask->>Auth: 3. Check authentication
+    Auth->>DB: 4. Query user session
+    DB-->>Auth: 5. Return user data
+    Auth-->>Flask: 6. User authenticated
+    Flask-->>Browser: 7. Render detect.html
+    Browser-->>User: 8. Display upload form
+    
+    User->>Browser: 9. Select & upload X-ray image
+    Browser->>Flask: 10. POST /detect (with file)
+    Flask->>Validator: 11. Validate file format
+    Validator-->>Flask: 12. File valid (JPEG/PNG)
+    Flask->>FS: 13. Save uploaded file
+    FS-->>Flask: 14. File saved successfully
+    
+    Flask->>Preprocess: 15. apply_clahe(filepath)
+    Preprocess->>FS: 16. Read image file
+    FS-->>Preprocess: 17. Image data
+    Preprocess->>Preprocess: 18. Apply CLAHE enhancement
+    Preprocess->>FS: 19. Save CLAHE image
+    FS-->>Preprocess: 20. CLAHE saved
+    Preprocess-->>Flask: 21. CLAHE processing complete
+    
+    Flask->>Analyzer: 22. process_image(filepath, output_dir)
+    
+    Note over Analyzer: Image Loading & Preprocessing
+    Analyzer->>FS: 23. Read image file
+    FS-->>Analyzer: 24. Image data
+    Analyzer->>Analyzer: 25. Normalize & transform image
+    Analyzer->>FS: 26. Save original processed image
+    
+    Note over Analyzer,ResNet: Classification Phase
+    Analyzer->>ResNet: 27. Forward pass (img_tensor)
+    ResNet->>ResNet: 28. Extract features (conv1-4)
+    ResNet->>ResNet: 29. Classification (fc layer)
+    ResNet-->>Analyzer: 30. 18 pathology predictions
+    
+    Note over Analyzer: Heatmap Generation
+    Analyzer->>Analyzer: 31. Select top prediction class
+    Analyzer->>ResNet: 32. get_cam() - Extract spatial features
+    ResNet-->>Analyzer: 33. Spatial feature maps
+    Analyzer->>Analyzer: 34. Calculate Grad-CAM heatmap
+    Analyzer->>FS: 35. Save heatmap image
+    
+    Note over Analyzer,PSPNet: Segmentation Phase
+    Analyzer->>PSPNet: 36. Forward pass (img_tensor)
+    PSPNet->>PSPNet: 37. Generate segmentation masks
+    PSPNet-->>Analyzer: 38. Lungs & heart masks
+    Analyzer->>Analyzer: 39. Apply color overlays
+    Analyzer->>FS: 40. Save segmentation image
+    
+    Analyzer-->>Flask: 41. Return results dictionary
+    
+    Note over Flask,PDFGen: Results Display
+    Flask->>Flask: 42. Compile results data
+    Flask-->>Browser: 43. Render detect.html with results
+    Browser-->>User: 44. Display analysis results
+    
+    Note over User,PDFGen: PDF Report Generation (Optional)
+    User->>Browser: 45. Click "Download PDF"
+    Browser->>Flask: 46. GET /download_report/<filename>
+    Flask->>FS: 47. Read image & result files
+    FS-->>Flask: 48. File data
+    Flask->>PDFGen: 49. Create PDFReport instance
+    PDFGen->>PDFGen: 50. Add header & patient info
+    PDFGen->>FS: 51. Read images (original, CLAHE, seg, heatmap)
+    FS-->>PDFGen: 52. Image data
+    PDFGen->>PDFGen: 53. Add image grid to PDF
+    PDFGen->>PDFGen: 54. Add findings table
+    PDFGen->>PDFGen: 55. Add disclaimer
+    PDFGen-->>Flask: 56. PDF bytes
+    Flask-->>Browser: 57. PDF file download
+    Browser-->>User: 58. Save PDF report
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

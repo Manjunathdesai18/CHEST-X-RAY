@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="padding: 2rem;" class="fade-in">
+    <h2 style="text-align: center; color: var(--accent-color);">X-Ray Detection</h2>
+
+    <div class="upload-area">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" id="file" class="btn" accept="image/*" required>
+            <br><br>
+            <button type="submit" class="btn" onclick="this.innerHTML='Processing...'; this.style.opacity=0.7;">Analyze
+                Image</button>
+        </form>
+    </div>
+
+    {% if results %}
+    <div class="results-grid fade-in">
+        <!-- Card 1: Original Image -->
+        <div class="result-card">
+            <h3>Original</h3>
+            <img src="{{ url_for('static', filename='results/' + results.original_image) }}" alt="Original Image">
+        </div>
+
+        <!-- Card 1.5: Preprocessing (Module 1) -->
+        <div class="result-card">
+            <h3>Preprocessing (CLAHE)</h3>
+            <img src="{{ url_for('static', filename='results/' + results.clahe_image) }}" alt="Preprocessed Image"
+                style="filter: grayscale(100%);">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Contrast Limited Adaptive
+                Histogram Equalization</p>
+        </div>
+
+        <!-- Card 2: Segmentation -->
+        <div class="result-card">
+            <h3>Segmentation</h3>
+            <img src="{{ url_for('static', filename='results/' + results.segmentation_image) }}" alt="Segmentation">
+        </div>
+
+        <!-- Card 3: Heatmap -->
+        <div class="result-card">
+            <h3>Heatmap</h3>
+            <img src="{{ url_for('static', filename='results/' + results.heatmap_image) }}" alt="Heatmap">
+        </div>
+
+        <!-- Card 4: Predictions -->
+        <div class="result-card">
+            <h3>Predictions</h3>
+
+            <!-- Top Prediction Highlight -->
+            <div
+                style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--accent-color); border-radius: 5px; background: rgba(0, 255, 127, 0.1);">
+                <h4 style="margin: 0 0 0.5rem 0; color: var(--accent-color);">Top Finding</h4>
+                <div style="font-size: 1.5rem; font-weight: bold;">
+                    {{ results.predictions[0][0] }}
+                </div>
+                <div class="confidence-text" style="font-size: 0.9rem;">
+                    Confidence: <span>{{ "%.1f"|format(results.predictions[0][1] * 100) }}%</span>
+                </div>
+            </div>
+
+            <div class="prediction-list">
+                {% for label, score in results.predictions %}
+                <div class="prediction-item">
+                    <span>{{ label }}</span>
+                    <span style="color: var(--accent-color);">{{ "%.2f"|format(score) }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Download Report Button -->
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="{{ url_for('download_report', filename=results.source_filename) }}" class="btn"
+                    style="text-decoration: none; font-size: 0.9rem; padding: 10px 20px;">
+                    Download Report 📄
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

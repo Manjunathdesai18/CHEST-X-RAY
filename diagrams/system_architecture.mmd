@@ -1,0 +1,128 @@
+graph TB
+    subgraph Client["CLIENT LAYER"]
+        direction LR
+        Browser[Web Browser<br/>🌐 Chrome/Firefox/Safari/Edge<br/>📱 Mobile Responsive<br/>JavaScript Enabled]
+        User[End User<br/>👤 Radiologist<br/>👤 General Practitioner<br/>👤 Medical Student]
+    end
+    
+    subgraph Tier1["TIER 1: PRESENTATION LAYER"]
+        direction TB
+        Templates[Flask Templates<br/>📄 Jinja2 Templates<br/>• base.html<br/>• index.html<br/>• login.html<br/>• register.html<br/>• detect.html<br/>• evaluation.html<br/>• about.html]
+        Static[Static Assets<br/>🎨 CSS3/JavaScript<br/>• style.css<br/>• hero_illustration.svg<br/>• Uploaded Images<br/>• Result Images]
+        Forms[Form Components<br/>📝 User Interfaces<br/>• Login/Register Forms<br/>• File Upload Interface<br/>• Results Display<br/>• PDF Download]
+    end
+    
+    subgraph Tier2["TIER 2: APPLICATION LAYER"]
+        direction TB
+        
+        subgraph WebLayer["Web Application Layer"]
+            Routes[Flask Routes<br/>🛣️ URL Routing<br/>• / - Home Page<br/>• /login - Authentication<br/>• /register - User Registration<br/>• /logout - Session End<br/>• /detect - Image Analysis<br/>• /evaluation - Metrics<br/>• /about - Information<br/>• /download_report - PDF Gen]
+            Auth[Authentication Module<br/>🔐 Flask-Login<br/>• User Registration<br/>• Password Hashing<br/>• Session Management<br/>• @login_required Decorator]
+            Validator[Input Validator<br/>✅ File Validation<br/>• Format Check JPEG/PNG<br/>• Size Validation<br/>• secure_filename()<br/>• Security Checks]
+        end
+        
+        subgraph BusinessLayer["Business Logic Layer"]
+            Preprocess[Preprocessing Module<br/>🖼️ CLAHE Enhancement<br/>utils/preprocessing.py<br/>• apply_clahe()<br/>• clipLimit=2.0<br/>• tileGridSize=8x8<br/>• Image Normalization]
+            Analyzer[XRayAnalyzer Class<br/>🎯 Model Orchestrator<br/>model_utils.py<br/>• __init__() - Model Loading<br/>• process_image() - Main Pipeline<br/>• get_cam() - Grad-CAM<br/>• Result Compilation]
+        end
+        
+        subgraph AILayer["AI Processing Layer"]
+            Classify[Classification Module<br/>🧠 ResNet50 Model<br/>xrv.models.ResNet<br/>• 18 Pathology Detection<br/>• Confidence Scores 0-1<br/>• Multi-label Classification<br/>• XRayCenterCrop Transform<br/>• XRayResizer 512px]
+            Segment[Segmentation Module<br/>🎯 PSPNet Model<br/>xrv.baseline_models.chestx_det<br/>• Lungs Segmentation<br/>• Heart Segmentation<br/>• Binary Mask Generation<br/>• Color-coded Overlays]
+            Visualize[Visualization Module<br/>🔥 Grad-CAM<br/>get_cam() Method<br/>• Heatmap Generation<br/>• Attention Visualization<br/>• Top Class Selection<br/>• Alpha Blending]
+        end
+        
+        subgraph ReportLayer["Reporting Layer"]
+            Report[PDF Report Generator<br/>📄 FPDF Library<br/>PDFReport Class<br/>• Header/Footer Creation<br/>• Image Grid Assembly<br/>• Findings Table<br/>• Patient Metadata]
+        end
+    end
+    
+    subgraph Tier3["TIER 3: DATA LAYER"]
+        direction TB
+        DB[(SQLite Database<br/>🗄️ instance/users.db<br/>• User.id Primary Key<br/>• User.username Unique<br/>• User.password Hash<br/>• Session Data)]
+        UploadFS[Upload File System<br/>💾 static/uploads/<br/>• Original Images<br/>• JPEG/PNG Files<br/>• User Uploads<br/>• Secure Storage]
+        ResultFS[Result File System<br/>📁 static/results/<br/>• clahe_*.jpeg<br/>• *_orig.png<br/>• *_seg.png<br/>• *_heatmap.png]
+        ModelFS[Model Storage<br/>🤖 models/<br/>• model.pt<br/>• pspnet_chestxray_best_model_4.pth<br/>• Pre-trained Weights<br/>• Cache Directory]
+    end
+    
+    subgraph External["EXTERNAL DEPENDENCIES"]
+        direction LR
+        PyTorch[PyTorch<br/>🔥 Deep Learning Framework<br/>Tensor Operations<br/>Neural Network Inference]
+        OpenCV[OpenCV<br/>🖼️ Image Processing<br/>cv2.createCLAHE()<br/>Image I/O Operations]
+        TorchXRayVision[TorchXRayVision<br/>🏥 Medical Models<br/>Pre-trained Weights<br/>Dataset Utilities]
+        FlaskLib[Flask Libraries<br/>⚡ Flask Core<br/>Flask-Login<br/>Flask-SQLAlchemy]
+    end
+    
+    %% Client to Presentation Layer
+    User --> Browser
+    Browser -->|HTTP GET/POST| Templates
+    Browser -->|Load Assets| Static
+    Browser -->|Form Submissions| Forms
+    
+    %% Presentation to Application Layer
+    Templates --> Routes
+    Static --> Templates
+    Forms --> Routes
+    
+    %% Web Application Layer Flow
+    Routes --> Auth
+    Routes --> Validator
+    Routes --> Preprocess
+    Routes --> Analyzer
+    Routes --> Report
+    
+    %% Business Logic Flow
+    Validator --> UploadFS
+    Preprocess --> UploadFS
+    Preprocess --> Analyzer
+    
+    %% AI Processing Flow
+    Analyzer --> Classify
+    Analyzer --> Segment
+    Analyzer --> Visualize
+    Analyzer --> ModelFS
+    
+    %% Data Flow
+    Auth --> DB
+    Classify --> ResultFS
+    Segment --> ResultFS
+    Visualize --> ResultFS
+    Report --> ResultFS
+    Report --> UploadFS
+    
+    %% External Dependencies
+    Analyzer -.->|Uses| PyTorch
+    Preprocess -.->|Uses| OpenCV
+    Classify -.->|Uses| TorchXRayVision
+    Segment -.->|Uses| TorchXRayVision
+    Routes -.->|Uses| FlaskLib
+    
+    %% Styling
+    style Client fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style Tier1 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style Tier2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style Tier3 fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
+    style External fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Analyzer fill:#ffebee,stroke:#c62828,stroke-width:4px
+    style WebLayer fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    style BusinessLayer fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px
+    style AILayer fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    style ReportLayer fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

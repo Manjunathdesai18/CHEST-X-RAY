@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="fade-in">  
+
+    <!-- Hero Section -->
+    <div class="hero-container"
+        style="background: radial-gradient(circle at 30% 50%, var(--glass-bg) 0%, var(--bg-color) 70%); text-align: center; flex-direction: column; padding: 2rem 1rem; min-height: auto;">
+        <div class="hero-text" style="text-align: center; max-width: 800px;">
+            <h1>Advancing Radiology with <span style="color: var(--accent-color);">Artificial Intelligence</span></h1>
+            <p style="margin-top: 1rem;">Bridging the gap between complex medical imaging and rapid, accurate diagnosis
+                using state-of-the-art Deep Learning.</p>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="section-container" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h2>Our Mission</h2>
+            <p>To democratize access to expert-level diagnostic tools.</p>
+        </div>
+        <div class="split-layout" style="gap: 2rem;">
+            <div class="visual-content"
+                style="flex: 1; padding: 2rem; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);">
+                <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-color);">🏥</div>
+                <h3 style="margin-bottom: 1rem; color: var(--text-color);">The Challenge</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Radiologists face an increasing workload with
+                    millions of scans generated daily. Fatigue and complexity can lead to diagnostic errors or delays in
+                    critical treatment.</p>
+            </div>
+            <div class="visual-content"
+                style="flex: 1; padding: 2rem; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);">
+                <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-color);">💡</div>
+                <h3 style="margin-bottom: 1rem; color: var(--text-color);">The Solution</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Our AI assistant acts as a second pair of eyes,
+                    instantly highlighting potential pathologies and segmenting anatomical structures to support
+                    clinical decision-making.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deep Tech Dive (Alternate BG) -->
+    <div class="alt-bg" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="section-container" style="padding-top: 0; padding-bottom: 0;">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2>Under the Hood</h2>
+                <p>Built on the robust <strong>TorchXRayVision</strong> library.</p>
+            </div>
+            <div class="features-grid">
+                <!-- ResNet50 -->
+                <div class="feature-card">
+                    <div class="icon">🧠</div>
+                    <h3>ResNet50 Architecture</h3>
+                    <p>For pathology classification, we employ the <strong>ResNet50 (Residual Network)</strong>
+                        architecture.
+                        It utilizes "skip connections" to allow gradients to flow through the network more easily during
+                        training.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">50 Layers deep for rich feature extraction.</li>
+                        <li style="margin-bottom: 0.5rem;">Solves the degradation problem in deep networks.</li>
+                        <li>Standard for "Deep Feature Extraction" tasks.</li>
+                    </ul>
+                </div>
+
+                <!-- PSPNet -->
+                <div class="feature-card">
+                    <div class="icon">🫁</div>
+                    <h3>PSPNet Segmentation</h3>
+                    <p>For anatomical segmentation (lungs, heart), we utilize the <strong>Pyramid Scene Parsing
+                            Network</strong>. This model aggregates context at different regions to grasp the global
+                        context of the image.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">Precise pixel-level classification.</li>
+                        <li>Identifies boundaries of lungs and heart with high accuracy.</li>
+                    </ul>
+                </div>
+
+                <!-- Explainability -->
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h3>Explainable AI (XAI)</h3>
+                    <p>Trust is paramount. We don't just give a score; we show <strong>WHY</strong>. Using
+                        <strong>Grad-CAM (Gradient-weighted Class Activation Mapping)</strong>, we generate heatmaps
+                        that visualize the regions of interest.
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);"> This allows clinicians to
+                        verify if the model is looking at the correct pathology, not just artifacts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Scale -->
+    <div class="section-container" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="split-layout">
+            <div style="flex: 1;">
+                <h2>Power of Data</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Our models are Trained
+                    on a massive aggregation of public datasets, ensuring robustness across different demographics and
+                    equipment types.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="padding: 1.5rem; background: var(--input-bg); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent-color);">80,000+</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">Training Images</div>
+                    </div>
+                    <div style="padding: 1.5rem; background: var(--input-bg); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent-color);">18</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">Pathologies Detected</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                <!-- Abstract Data Visualization CSS -->
+                <div style="display: flex; gap: 10px; align-items: flex-end; height: 300px;">
+                    <div
+                        style="width: 40px; height: 60%; background: var(--accent-color); border-radius: 5px; opacity: 0.4;">
+                    </div>
+                    <div
+                        style="width: 40px; height: 80%; background: var(--accent-color); border-radius: 5px; opacity: 0.7;">
+                    </div>
+                    <div
+                        style="width: 40px; height: 100%; background: var(--accent-color); border-radius: 5px; box-shadow: 0 0 20px var(--accent-glow);">
+                    </div>
+                    <div
+                        style="width: 40px; height: 75%; background: var(--accent-color); border-radius: 5px; opacity: 0.6;">
+                    </div>
+                    <div
+                        style="width: 40px; height: 50%; background: var(--accent-color); border-radius: 5px; opacity: 0.3;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="cta-section" style="margin-top: 0; padding: 4rem 2rem;">
+        <h2>Ready to Experience the Future?</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.8;">Upload an X-Ray and get instant insights.</p>
+        <a href="{{ url_for('detect') }}" class="btn btn-large">Try Detection Now</a>
+    </div>
+
+</div>
+{% endblock %}

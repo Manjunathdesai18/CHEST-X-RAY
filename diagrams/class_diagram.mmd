@@ -1,0 +1,144 @@
+classDiagram
+    class User {
+        +int id
+        +string username
+        +string password
+        +__init__(username, password)
+        +check_password(password)
+        +is_authenticated()
+        +get_id()
+    }
+    
+    class Flask {
+        +Flask(__name__)
+        +route(path, methods)
+        +render_template(template, **kwargs)
+        +redirect(url)
+        +flash(message, category)
+        +config
+    }
+    
+    class SQLAlchemy {
+        +Model
+        +Column
+        +Integer
+        +String
+        +create_all()
+        +session
+    }
+    
+    class LoginManager {
+        +user_loader(func)
+        +login_view
+        +login_user(user)
+        +logout_user()
+        +current_user
+    }
+    
+    class XRayAnalyzer {
+        -model: ResNet
+        -seg_model: PSPNet
+        -transform: Compose
+        -transform_seg: Compose
+        +__init__()
+        +process_image(img_path, output_dir) dict
+        +get_cam(img_tensor, target_class_idx) tensor
+        -load_classification_model()
+        -load_segmentation_model()
+    }
+    
+    class PDFReport {
+        +FPDF
+        +header()
+        +footer()
+        +add_page()
+        +set_font(family, style, size)
+        +cell(w, h, txt, border, ln, align)
+        +image(name, x, y, w, h)
+        +output(dest)
+    }
+    
+    class PreprocessingUtils {
+        +apply_clahe(image_path, output_path) bool
+        -create_clahe(clipLimit, tileGridSize)
+    }
+    
+    class ResNetModel {
+        +pathologies: list
+        +model: nn.Module
+        +eval()
+        +forward(x) tensor
+        -conv1
+        -bn1
+        -relu
+        -maxpool
+        -layer1
+        -layer2
+        -layer3
+        -layer4
+        -fc
+    }
+    
+    class PSPNetModel {
+        +targets: list
+        +eval()
+        +forward(x) tensor
+        -backbone
+        -decoder
+    }
+    
+    class FileSystem {
+        +UPLOAD_FOLDER: str
+        +OUTPUT_FOLDER: str
+        +save_file(file, path)
+        +read_file(path)
+        +exists(path) bool
+    }
+    
+    class Database {
+        +users: User[]
+        +query_user(username) User
+        +add_user(user)
+        +commit()
+    }
+    
+    %% Relationships
+    User "1" --* "1" SQLAlchemy : stored in
+    Flask "1" --> "1" SQLAlchemy : uses
+    Flask "1" --> "1" LoginManager : uses
+    Flask "1" --> "1" FileSystem : uses
+    Flask "1" --> "1" XRayAnalyzer : uses
+    Flask "1" --> "1" PDFReport : creates
+    Flask "1" --> "1" PreprocessingUtils : uses
+    
+    XRayAnalyzer "1" --> "1" ResNetModel : contains
+    XRayAnalyzer "1" --> "1" PSPNetModel : contains
+    
+    PDFReport "1" --> "1" FileSystem : reads from
+    
+    LoginManager "1" --> "1" User : manages
+    
+    Database "1" --> "*" User : stores
+    
+    note for User "Flask-Login UserMixin\nProvides authentication methods"
+    note for XRayAnalyzer "Main AI processing class\nOrchestrates classification and segmentation"
+    note for PDFReport "Extends FPDF library\nGenerates diagnostic reports"
+    note for ResNetModel "Pre-trained ResNet50\n18 pathology classifications"
+    note for PSPNetModel "Pre-trained PSPNet\nLungs and heart segmentation"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
