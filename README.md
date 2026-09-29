@@ -81,11 +81,18 @@ Ensure you have the following installed:
 ## 📸 Screenshots
 *(Add screenshots of your application here once uploaded to GitHub)*
 <details>
+  <img width="1918" height="875" alt="Screenshot 2025-12-15 135132" src="https://github.com/user-attachments/assets/81a4c66e-55ec-4c98-a9ee-0d9ec5e919d5" />
+
 <summary>Click to expand screenshots</summary>
 |
  Login/Register Page 
+ <img width="1915" height="867" alt="Screenshot 2025-12-15 135516" src="https://github.com/user-attachments/assets/8aee1424-d6f8-4aef-83c4-0ce675caeda3" />
+<img width="1919" height="867" alt="Screenshot 2025-12-15 135228" src="https://github.com/user-attachments/assets/a2120ffc-97fa-46ce-8249-5151c2c38309" />
+
 |
  Main Dashboard / Upload 
+ ![Uploading Screenshot 2025-12-15 135516.png…]()
+
 |
 |
 :---:
@@ -95,6 +102,8 @@ Ensure you have the following installed:
 |
 *
 (Image Placeholder)
+<img width="1913" height="869" alt="Screenshot 2025-12-15 135636" src="https://github.com/user-attachments/assets/b64e75d6-8547-46df-a609-81ec43cab031" />
+
 *
 |
 *
@@ -103,8 +112,12 @@ Ensure you have the following installed:
 |
 |
  Analysis Results & Heatmaps 
+ <img width="1919" height="871" alt="Screenshot 2025-12-15 140308" src="https://github.com/user-attachments/assets/8f355871-8172-4f90-9cde-71676919da94" />
+
 |
  PDF Report Generation 
+ <img width="433" height="682" alt="Screenshot 2025-12-15 140322" src="https://github.com/user-attachments/assets/1ed761e4-f60b-45c6-81f1-3fc778b177c1" />
+
 |
 |
 :---:
